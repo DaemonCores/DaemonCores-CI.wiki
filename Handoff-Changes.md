@@ -11,6 +11,10 @@
   hash, which imports PyYAML through `check_build_context.py`; without the
   package the copied-file hashing silently degraded to an empty context on an
   image-build runner.
+- The ISO job mounts the builder's fresh store and pulls the payload and the
+  installer refs INTO it before `podman run`: `containers-storage:` refs do
+  not pull, so an empty store dies on "does not resolve to an image ID"; the
+  pull uses the GHCR authfile copied earlier in the job.
 
 ## 2026-10-30 — cross-reference re-anchored after the docs/ fold
 
