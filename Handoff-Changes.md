@@ -1,3 +1,17 @@
+## 2026-11-02 — extra build contexts + bib image wiring; prepare.sh python3-yaml
+
+- `build-arch.sh` provides the named build contexts a Containerfile requires:
+  `ci` is the builtin DaemonCores-CI scripts checkout and any other context is
+  declared on the file with `LABEL org.daemoncores.extra-contexts=name:path`;
+  `context_hash.py` adds the declared context files to the content hash (no
+  formula change for files without the label). The product-side consumer is
+  the Debian `bib_<arch>` image (debian-bootc `Containerfile.bib`); the boot
+  test skip list gains `bib` (tag "iso bib").
+- `prepare.sh` installs `python3-yaml`: `ci_image_hash` loads the context
+  hash, which imports PyYAML through `check_build_context.py`; without the
+  package the copied-file hashing silently degraded to an empty context on an
+  image-build runner.
+
 ## 2026-10-30 — cross-reference re-anchored after the docs/ fold
 
 - Audit of the only file deleted from the tracked `docs/` tree (commit 2df2552,
