@@ -1,3 +1,9 @@
+## 2026-11-03 — build-deb/kernel-shared: the engine owns the shared kernel set
+
+- Commit `128d4d0`: `build-deb/kernel-shared/` (canonical patches-shared.yml + kconfig fragments incl. gpu/), `CI_KERNEL_SHARED` export in run_build, `shared_data_hash` term in content-hash.sh (only for builds whose build script references CI_KERNEL_SHARED), kernel_helpers reference-mode wording + tests retarget.
+- Owner arbitration 2026-11-03 12:55; consumers: debian-bootc `35f4d6d`, DaemonCores-VE `654c8fb` (VE drops DC_DATA_REF/dc_data_fetch distfetch, adds rolling PVE repo anchor + real-kernel series detection, restores lane-local kernel-pve/kconfig sur-rides).
+- Gates green: CI make test 262 passed, debian-bootc 139 + docs-check, VE yamllint, bash -n both kernel build blocks.
+
 ## 2026-11-02 — extra build contexts + bib image wiring; prepare.sh python3-yaml
 
 - `build-arch.sh` provides the named build contexts a Containerfile requires:

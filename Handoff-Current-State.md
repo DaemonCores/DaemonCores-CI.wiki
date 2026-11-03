@@ -1,5 +1,18 @@
 # Handoff — current state
 
+## Update 2026-11-03 14:00 — the engine owns the shared kernel set
+
+Owner arbitration 2026-11-03 12:55: the canonical shared kernel build data
+(patch parity) lives HERE — `build-deb/kernel-shared/` (patches-shared.yml +
+7 kconfig fragments incl. the GPU sets). `build-deb/build-deb.sh` exports it
+as `CI_KERNEL_SHARED` next to `CI_SCRIPTS`; `content-hash.sh` appends a
+`shared_data_hash` term only for builds referencing it (published cache
+formula byte-identical elsewhere). Commit `128d4d0`. Consumers: debian-bootc
+`35f4d6d`, DaemonCores-VE `654c8fb` — both carry no copy and no cross-repo
+dist fetch; the former debian-bootc data (7733e6f pins) is retired.
+Gates: CI make test 262 passed; debian-bootc 139 passed + docs-check;
+VE yamllint/check green; both kernel build blocks `bash -n` green.
+
 ## Update 2026-11-01 04:30 (supersedes the blocks below where they differ)
 
 - Run in progress: debian-bootc Full Pipeline 41267411283 on `bc33fd0` (image builds still running). Failed jobs of that run, causes read from the logs: `linux-modules-nvidia` (modpost unresolved DRM symbols: the vmlinux-only Module.symvers hides the exports of drm modules; fix = full Module.symvers, edited in the working tree of debian-bootc `packages.yml`, NOT yet committed), `linux-modules-rpi4/rpi5` (patch `rocknix-btrtl-rtl8733bu` refused at fuzz 0, hunk offset 186 lines; fix = per-patch `fuzz: 2` in `kernel/patches.yml` plus `kernel_patch_fuzz` in `kernel_helpers.sh`, edited, NOT yet committed, tests pass 123 + 9), `gpu-userspace-gaming-x64v3` (GitHub HTTP 502, transient).
