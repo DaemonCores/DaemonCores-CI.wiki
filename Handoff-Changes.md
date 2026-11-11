@@ -192,3 +192,8 @@ record):
 ## 2026-10-31
 
 - Handoff state refreshed in this wiki (Current-State, Known-Issues)
+
+## 2026-11-11 — PVE/containers networking block on the shared kernel config
+- `build-deb/kernel-shared/config` gains the PVE/containers netfilter/block/qdisc block (commit 31269e7, follows 37dd31b FUSE). Proven by `olddefconfig` on the 7.2.15 tree over the published x64v2 built config as seed: all 40 requested symbols resolve, none silently dropped.
+- 7.2 traps the audit surfaced: `NF_TABLES_NAT` no longer exists (NAT rides `NF_TABLES_INET`); `VRF` is renamed `NET_VRF` and needs `IP_MULTIPLE_TABLES` + `IPV6_MULTIPLE_TABLES`; the iptables NAT/filter/mangle family is hidden behind `NETFILTER_XTABLES_LEGACY` + `IP_NF/IPTABLES_LEGACY` + `NETFILTER_ADVANCED` (also gates `BRIDGE_NETFILTER`).
+- Lanes dispatched: debian-bootc 42939827030, VE 42939887825. Pending: green CI + publish, then verify the final per-lane `.config` (bridge/tun/veth present at boot), and the separate nvidia `gsp_tu10x.bin` firmware ticket.
