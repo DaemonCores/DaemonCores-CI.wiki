@@ -206,3 +206,9 @@ record):
 ## 2026-11-11 (follow-up) — first ISO smoke run: KVM-denied on hosted runners
 - Run 42942557939: kernels/images/debs all green (the PVE-block, legacy-xtables chain and SQUASHFS=m config are live in the published builds); both Build ISO jobs red on the new smoke test itself — hosted runners expose /dev/kvm but deny the runner user (Permission denied).
 - Fix 43d8f7c: smoke test always TCG (`-accel tcg`), boot budget 900 s. Verification dispatched ISO-only on both lanes (debian 42956882012, VE 42956970449) — no kernel rebuild needed, the debs are already published.
+
+## 2026-11-11 (2d follow-up) — smoke test v3: direct kernel boot with a serial console
+- The in-ISO grub kargs are osbuild defaults (`console=tty0 … quiet`) — no serial console at all, so the previous cdrom boot could never speak to the headless test (both debian smoke attempts died silently: the arm64 one at KVM-denied, the amd64 one ran 900 s unread).
+- Fix: QEMU boots the ISO kernel/initrd directly (extracted with xorriso) and appends `console=ttyS0,115200`, testing the same live path (stage2 → squashfs root → switch root).
+- A/B-proven locally: booting the published edge.762 ISO from a joined download (sha256 verified) reproduces the owner's exact failure on the serial log (`Failed to start initrd-switch-root.service - Switch Root`, rdsosreport: not found emergency) and the test flags it — the same script on the new (SQUASHFS=m) ISO is the CI pass condition.
+- Erratum: the earlier VE run "success" was vacuous — VE has no `Containerfile.iso`, its ISO stage is skipped by design (full-pipeline gate).
