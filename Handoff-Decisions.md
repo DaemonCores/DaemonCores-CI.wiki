@@ -252,3 +252,6 @@ The NVIDIA image serves machines of any GPU vendor, so the persistence daemon mu
 - 2026-11-02: contradiction rule: when two decisions conflict, the most recent one wins, and no validated fix may be undone. DNS defaults were first re-reverted (56a74c1) then superseded by the final decision (1efaf96): user DNS is never forced, DHCP provides them.
 - 2026-11-02 : debian-bootc is finished before DaemonCores-VE work resumes.
 - 2026-11-02 : owner rules: never force user DNS (DHCP only); 4k and 16k images both carry all packages, U-Boot vs GRUB is chosen at install / `.img` creation; adding packages on an established install (apt2ostree need) remains required; GPU closed as is. Handoff entries are kept minimal from now on.
+
+## 2026-11-11 — Installer ISO model: container-live, never Anaconda (owner, standing)
+The installer ISO boots the bootc container itself as the live environment (dracut live squashfs of the ISO container, container kernel/initrd, live kargs) and runs the bootc-installer wizard. The upstream `--type iso` anaconda payload pipeline is structurally unusable on Debian (no anaconda package/repo exists there) and is NOT a model; the comment in iso-builder ("no Anaconda, no kickstart") is the standing decision. Any manifest evidence of org.osbuild.anaconda stages in an ISO build = an implementation bug to remove, not a design direction.
