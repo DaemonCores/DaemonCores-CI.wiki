@@ -19,6 +19,13 @@
   HTTPS and SSH relay both dead, no route); re-check on network return.
 - Wiki: DaemonCores-CI.wiki commit (this entry + Known-Issues lint-drift
   note).
+- `40e29b7` (same day, post-report): the tracked `docs/` wiki symlink broke
+  the actions download staging (`Could not find
+  .../DaemonCores-CI-<sha>/docs`) — every reusable-job setup since
+  `b808ede` died in 3 min. The symlink was dropped from git (it stays on
+  disk, gitignored); setup PASS proven by the runners of run 43103418468
+  (full pipeline ISO=false on debian-bootc tip 16000c8, arm64 wave0 kernel
+  builds in flight at 21:4x, ~2h to verdict). Background watcher armed.
 
 ## 2026-11-03 — build-deb/kernel-shared: the engine owns the shared kernel set
 
