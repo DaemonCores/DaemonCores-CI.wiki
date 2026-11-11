@@ -202,3 +202,7 @@ record):
 - Root cause (owner's screenshot, dracut emergency at initrd-switch-root): the shared kernel config never enabled `CONFIG_SQUASHFS` — the live ISO root is `/LiveOS/squashfs.img` (bootc-image-builder `--type iso`), so the live initramfs could not mount the real root. Disk images never boot through squashfs, which is why every kernel lane and every image boot test stayed green while every published ISO was dead on boot.
 - Fix a9bee44: `CONFIG_SQUASHFS=m` on the shared config (ISO9660 `=y` and loop `=y` were already on). Verified by olddefconfig on 7.2.15 over the published x64v2 built config seed.
 - Test ec2eb81: iso-builder now QEMU-boots the freshly built ISO before upload (serial console; pass = switch-root/systemd progress; hard fail on any dracut emergency) — a dead ISO can no longer reach the release.
+
+## 2026-11-11 (follow-up) — first ISO smoke run: KVM-denied on hosted runners
+- Run 42942557939: kernels/images/debs all green (the PVE-block, legacy-xtables chain and SQUASHFS=m config are live in the published builds); both Build ISO jobs red on the new smoke test itself — hosted runners expose /dev/kvm but deny the runner user (Permission denied).
+- Fix 43d8f7c: smoke test always TCG (`-accel tcg`), boot budget 900 s. Verification dispatched ISO-only on both lanes (debian 42956882012, VE 42956970449) — no kernel rebuild needed, the debs are already published.
