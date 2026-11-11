@@ -24,3 +24,5 @@
 - **Python tooling**: pytest suites under `tests/`; ruff and mypy
  configured in `pyproject.toml`; caches (`.ruff_cache`,
  `.pytest_cache`, `.mypy_cache`, `.venv`) stay out of git.
+## 2026-11-11 — kernel base config ownership: from the engine to debian-bootc (owner order)
+The kernel base config (now the FULL SERVER union) lives in `debian-bootc/workflows/bootc-debs-builder/kernel-src/config`; the lane reads it from the repo checkout. The engine `kernel-shared/` keeps only patch data and the cross-lane kconfig fragments (patches-shared.yml, gpu/flavours, pages) and exports them as CI_KERNEL_SHARED. Strictly no kernel package data in DaemonCores-CI. A pending owner question remains: whether the patches/*.yml + kconfig fragments should also move out of the engine under the same rule.
