@@ -1,5 +1,12 @@
 # Handoff — known issues
 
+- **make-check lint drift (2026-11-11)**: `make admission` `pip install
+  --upgrade` pulls fresh ruff/yapf; the upgraded versions flag 250 ruff
+  findings and 5 yapf reformats on sources untouched since the last green
+  run (same finding count on the pre-change tree) — the local `make check`
+  gate is red WITHOUT a code regression. The yapf part is realigned
+  (formatter-only commit); the ruff findings are owed a triage (rules
+  drift vs genuine debt) before the next push that runs Lint.
 - **manifest-expand variant gap**: the `{variant}` placeholder is not
  substituted inside the `deb-glob` template — harmless while DEB_GLOB
  is not used for artefact listing/waiting, owed when it is.

@@ -1,3 +1,22 @@
+## 2026-11-11 — tests realigned to the product kernel-src move (R-871b/R-874b)
+
+- Commit `1640bb8` (CI): the kernel-data contract tests read the canons
+  from debian-bootc `kernel-src/` (patches/{kernel,pve}.yml, config.cfg,
+  modules/embeded, per-profile patches/gpu/{ia,gaming}); the engine keeps
+  NOTHING (build-deb/kernel-shared gone, `CI_KERNEL_SHARED` export gone,
+  `shared_data_hash` = none); the upstream-track election fixture builds
+  `kernel-src/patches` next to the tracked manifest (require-patches:
+  engine resolves from the product checkout since `bc2bbf9`); the
+  check_kconfig tests honour the advisory-era `check()` signature
+  (defects/advisory tuple + prompted symbols).
+- Gates: pytest 309 passed (0 failures — was 13 red). The repo `make
+  admission` tool-upgrade drift is documented in Known-Issues (ruff part).
+- Run of proof `43051394445` (tip `bc2bbf9` + track.sh fix): verdict
+  UNKNOWN — the Forgejo host is unreachable from this session (direct
+  HTTPS and SSH relay both dead, no route); re-check on network return.
+- Wiki: DaemonCores-CI.wiki commit (this entry + Known-Issues lint-drift
+  note).
+
 ## 2026-11-03 — build-deb/kernel-shared: the engine owns the shared kernel set
 
 - Commit `128d4d0`: `build-deb/kernel-shared/` (canonical patches-shared.yml + kconfig fragments incl. gpu/), `CI_KERNEL_SHARED` export in run_build, `shared_data_hash` term in content-hash.sh (only for builds whose build script references CI_KERNEL_SHARED), kernel_helpers reference-mode wording + tests retarget.
