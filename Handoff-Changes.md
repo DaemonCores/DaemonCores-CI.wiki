@@ -11,6 +11,9 @@
   (defects/advisory tuple + prompted symbols).
 - Gates: pytest 309 passed (0 failures — was 13 red). The repo `make
   admission` tool-upgrade drift is documented in Known-Issues (ruff part).
+- `b808ede`: the yapf half of the same drift is realigned on the four
+  scripts + the one test the upgraded formatter flags (formatter-only;
+  the wiki commit rides both).
 - Run of proof `43051394445` (tip `bc2bbf9` + track.sh fix): verdict
   UNKNOWN — the Forgejo host is unreachable from this session (direct
   HTTPS and SSH relay both dead, no route); re-check on network return.
