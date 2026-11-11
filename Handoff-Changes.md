@@ -197,3 +197,8 @@ record):
 - `build-deb/kernel-shared/config` gains the PVE/containers netfilter/block/qdisc block (commit 31269e7, follows 37dd31b FUSE). Proven by `olddefconfig` on the 7.2.15 tree over the published x64v2 built config as seed: all 40 requested symbols resolve, none silently dropped.
 - 7.2 traps the audit surfaced: `NF_TABLES_NAT` no longer exists (NAT rides `NF_TABLES_INET`); `VRF` is renamed `NET_VRF` and needs `IP_MULTIPLE_TABLES` + `IPV6_MULTIPLE_TABLES`; the iptables NAT/filter/mangle family is hidden behind `NETFILTER_XTABLES_LEGACY` + `IP_NF/IPTABLES_LEGACY` + `NETFILTER_ADVANCED` (also gates `BRIDGE_NETFILTER`).
 - Lanes dispatched: debian-bootc 42939827030, VE 42939887825. Pending: green CI + publish, then verify the final per-lane `.config` (bridge/tun/veth present at boot), and the separate nvidia `gsp_tu10x.bin` firmware ticket.
+
+## 2026-11-11 — ISO live-boot regression: root cause, fix, first ISO boot test
+- Root cause (owner's screenshot, dracut emergency at initrd-switch-root): the shared kernel config never enabled `CONFIG_SQUASHFS` — the live ISO root is `/LiveOS/squashfs.img` (bootc-image-builder `--type iso`), so the live initramfs could not mount the real root. Disk images never boot through squashfs, which is why every kernel lane and every image boot test stayed green while every published ISO was dead on boot.
+- Fix a9bee44: `CONFIG_SQUASHFS=m` on the shared config (ISO9660 `=y` and loop `=y` were already on). Verified by olddefconfig on 7.2.15 over the published x64v2 built config seed.
+- Test ec2eb81: iso-builder now QEMU-boots the freshly built ISO before upload (serial console; pass = switch-root/systemd progress; hard fail on any dracut emergency) — a dead ISO can no longer reach the release.
