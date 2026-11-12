@@ -1,3 +1,23 @@
+## 2026-11-12 01:0x — verdict 43103418468 + the union-era module flow aligned
+
+- Run 43103418468 (tip 16000c8, ISO=false): ALL linux-image kernels GREEN
+  (amd64 vm/ia ×4 + arm64 flavours — the 3-day goal). 17 failures = the
+  kernel CONSUMERS, two causes:
+  1. gpu debs (×8): the union carries CONFIG_GENDWARFKSYMS=y; the entry
+     env lacked dwarf.h (libdw-dev only installed in the linux-image
+     entry) → gendwarfksyms HOSTCC fatal.
+  2. linux-modules-<device> (×9): modpost 'exported twice' — the union
+     config compiles the builtin core IN the modules-only tree, so the
+     seeded -i vmlinux-only.symvers duplicates every export.
+- Fixes (the union config is IMMUTABLE, owner arbitration R-869b — not a
+  line of it moved): kernel_prepare gains libdw-dev (CI commit, this
+  batch); packages.yml device + gpu blocks stop seeding -i vmlinux
+  exports (modpost reads the local vmlinux.a natively; inter-module
+  symbols still resolved by .ko scanning; the nvidia external build keeps
+  its FULL symvers copy).
+- Proof run scoped to the 17 deb jobs (only_deb passthrough), cycle until
+  green, then the full debs+image run.
+
 ## 2026-11-11 — tests realigned to the product kernel-src move (R-871b/R-874b)
 
 - Commit `1640bb8` (CI): the kernel-data contract tests read the canons
