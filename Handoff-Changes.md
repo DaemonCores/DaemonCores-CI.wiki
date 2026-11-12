@@ -1,3 +1,17 @@
+## 2026-11-12 14:0x — the scoped-cycle closure + hermetic election fixtures
+
+- `only-deps-closure.py` rides the bootc-debs-builder filter: the kept
+  entries bring their TRANSITIVE deps (a gpu/modules entry needs its
+  profile kernel; the debs ride the content cache, so the cycle stays a
+  minutes affair). The plain filter died on the empty /tmp/prior pool
+  (run 43224452266).
+- The election contract tests were NON-hermetic: their green state since
+  this morning ran on REAL kernel trees leaked into /tmp/dc-kernel-elect
+  by production runs; purged, the five lost their fixture tarballs.
+  The fixtures now serve real tiny tarballs + real fuzz-0 bore patches;
+  the compared KERNEL_SHA256 are the fixture tarballs' own digests
+  (`_tarball_digest`). Suite: 309/309 local.
+
 ## 2026-11-12 01:0x — verdict 43103418468 + the union-era module flow aligned
 
 - Run 43103418468 (tip 16000c8, ISO=false): ALL linux-image kernels GREEN
