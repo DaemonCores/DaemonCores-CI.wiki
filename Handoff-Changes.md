@@ -11,6 +11,10 @@
   The fixtures now serve real tiny tarballs + real fuzz-0 bore patches;
   the compared KERNEL_SHA256 are the fixture tarballs' own digests
   (`_tarball_digest`). Suite: 309/309 local.
+- Closure order bug (run 43227139474): the first version closure-ran on
+  the ALREADY-filtered manifest (`only closure: kept 1/1`) — the full
+  expanded map is captured BEFORE the keep filter (`$man.full.json`)
+  and the closure+prune rewrite it in place; suite 309/309.
 
 ## 2026-11-12 01:0x — verdict 43103418468 + the union-era module flow aligned
 
