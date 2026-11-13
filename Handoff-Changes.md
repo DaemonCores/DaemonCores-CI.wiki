@@ -1,3 +1,17 @@
+## 2026-11-13 01:2x — the 2h rebuild loop: hashes.json was reset to {}
+
+- Root cause of every kernel rebuilding on every run (scoped or push):
+  bootc-debs-end assembled `debs-cache/hashes.json` from `{}` plus the
+  CURRENT run's .meta files, then pruned; the carried-over packages got
+  their .meta back but any package absent from the current run fell out
+  of the map, so the next build-deb found no prior hash and rebuilt it.
+- Fix `e160221`: the map SEEDS from the published one
+  (`${PAGES_URL:-https://<owner>.github.io/<repo>}/debs-cache/hashes.json`)
+  before the metas overlay it — the cache is monotonic across partial,
+  scoped and cancelled runs.
+- Live state: hashes.json currently serves `{}` (the loop's residue);
+  the next publish repopulates it from the run's metas + this seed.
+
 ## 2026-11-12 14:0x — the scoped-cycle closure + hermetic election fixtures
 
 - `only-deps-closure.py` rides the bootc-debs-builder filter: the kept
