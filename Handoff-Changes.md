@@ -1,3 +1,16 @@
+## 2026-11-13 09:0x — the ostree hold was a version-blind GHSA gate
+
+- Run 43367174658: ostree (amd64+arm64) held by the security gate with
+  five published GHSA advisories; the elected release is 2026.6, and
+  EVERY advisory is patched in <= 2026.5 (verified against the repo
+  advisory payloads). The gate held on the existence of the advisories,
+  never comparing the candidate to their patched versions. bootc then
+  died on its ostree dependency with no prior deb (the cache map was {}).
+- Fix: gate_ghsa takes the candidate version and holds only while it
+  stays below the highest declared patched version; no patched version =
+  unconditional hold; the no-version call (commit pins) keeps the old
+  behaviour. track.sh passes the release id. New test pins the two sides.
+
 ## 2026-11-13 01:2x — the 2h rebuild loop: hashes.json was reset to {}
 
 - Root cause of every kernel rebuilding on every run (scoped or push):
